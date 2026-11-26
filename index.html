@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro de Alunos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Cadastro de Alunos</h1>
+
+    <section class="card">
+      <h2>Novo aluno</h2>
+      <form id="form-aluno" novalidate>
+        <div class="campo">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" placeholder="Ex.: Maria da Silva">
+          <small class="erro" id="erro-nome"></small>
+        </div>
+
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" placeholder="maria@email.com">
+          <small class="erro" id="erro-email"></small>
+        </div>
+
+        <div class="campo">
+          <label for="nascimento">Data de nascimento</label>
+          <input type="date" id="nascimento">
+          <small class="erro" id="erro-nascimento"></small>
+        </div>
+
+        <div class="campo">
+          <label for="curso">Curso</label>
+          <select id="curso">
+            <option value="">Selecione um curso</option>
+          </select>
+          <small class="erro" id="erro-curso"></small>
+        </div>
+
+        <div class="campo novo-curso">
+          <label for="novo-curso">Não encontrou o curso? Adicione um novo</label>
+          <div class="novo-curso-linha">
+            <input type="text" id="novo-curso" placeholder="Ex.: Design Gráfico" maxlength="60">
+            <button type="button" id="btn-curso" class="botao-secundario">Adicionar</button>
+          </div>
+          <small class="msg-curso" id="msg-curso" role="status"></small>
+        </div>
+
+        <button type="submit" class="botao">Cadastrar</button>
+        <p class="mensagem" id="mensagem" role="status"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="lista-topo">
+        <h2>Alunos cadastrados</h2>
+        <span class="contador" id="contador">0 alunos</span>
+      </div>
+
+      <div class="campo">
+        <label for="filtro-curso">Filtrar por curso</label>
+        <select id="filtro-curso">
+          <option value="">Todos os cursos</option>
+        </select>
+      </div>
+
+      <ul id="lista-alunos" class="lista"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
